@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Profile | Medical Care Emergency</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f9f4;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #6abf97;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    .container {
+      width: 80%;
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 40px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .container h2 {
+      color: #4c6e57;
+      font-size: 28px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #f1f8f1;
+    }
+
+    .form-section h3 {
+      color: #6abf97;
+      font-size: 22px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: block;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    input[type="radio"] {
+      width: auto;
+      margin-right: 10px;
+    }
+
+    .button {
+      background-color: #4c6e57;
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+
+    .button:hover {
+      background-color: #5f806e;
+    }
+
+    .alert {
+      background-color: #ffcccc;
+      color: #d9534f;
+      padding: 10px;
+      margin-top: 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    footer {
+      background-color: #6abf97;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Complete Your Patient Profile</h1>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+    <h2>Fill in Your Details to Proceed</h2>
+
+    <!-- Alert Box for Incomplete Form -->
+    <div id="alertBox" class="alert" style="display: none;">
+      Please fill in all required fields before submitting.
+    </div>
+
+    <!-- Patient Profile Form -->
+    <form id="profileForm">
+
+      <!-- Section: User ID (Linked to Appointment) -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <label for="user_id">User ID :</label>
+        <input type="text" id="user_id" name="user_id" required>
+
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" required min="1">
+
+        <label for="gender">Gender:</label>
+        <div>
+          <input type="radio" id="male" name="gender" value="Male"><label for="male">Male</label>
+          <input type="radio" id="female" name="gender" value="Female"><label for="female">Female</label>
+          <input type="radio" id="other" name="gender" value="Other"><label for="other">Other</label>
+        </div>
+      </div>
+
+      <!-- Section: Contact Information -->
+      <div class="form-section">
+        <h3>Contact Information</h3>
+        <label for="contact_no">Contact Number:</label>
+        <input type="tel" id="contact_no" name="contact_no" required pattern="^\+?[0-9]{10,15}$">
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" rows="4" required></textarea>
+      </div>
+
+      <!-- Section: Medical History -->
+      <div class="form-section">
+        <h3>Medical History</h3>
+        <label for="current_medications">Are you currently taking any medications?</label>
+        <input type="text" id="current_medications" name="current_medications" placeholder="e.g., Blood Pressure Medication">
+
+        <label for="allergies">Do you have any allergies?</label>
+        <div>
+          <input type="radio" id="allergies_yes" name="allergies" value="Yes"><label for="allergies_yes">Yes</label>
+          <input type="radio" id="allergies_no" name="allergies" value="No" checked><label for="allergies_no">No</label>
+        </div>
+
+        <div id="allergyDetails" style="display: none;">
+          <label for="allergy_details">Please specify the allergy:</label>
+          <input type="text" id="allergy_details" name="allergy_details" placeholder="e.g., Penicillin">
+        </div>
+
+        <label for="past_conditions">Past Medical Conditions (if any):</label>
+        <textarea id="past_conditions" name="past_conditions" rows="4" placeholder="e.g., Diabetes, Asthma"></textarea>
+      </div>
+
+      <!-- Section: Emergency Contacts -->
+      <div class="form-section">
+        <h3>Emergency Contact</h3>
+
+        <label for="emergency_contact">Emergency Contact Number:</label>
+        <input type="tel" id="emergency_contact" name="emergency_contact" required pattern="^\+?[0-9]{10,15}$">
+
+        <label for="relation">Relation to Emergency Contact:</label>
+        <input type="text" id="relation" name="relation" required>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="button">Save Profile</button>
+    </form>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>© 2024 Medical Care Emergency | <a href="privacy-policy.html" style="color: white;">Privacy Policy</a> | <a href="terms-conditions.html" style="color: white;">Terms & Conditions</a></p>
+  </footer>
+
+  <script>
+    // JavaScript for handling allergies and allergy details visibility
+    document.getElementById('allergies_yes').addEventListener('change', function() {
+      document.getElementById('allergyDetails').style.display = 'block';
+    });
+    document.getElementById('allergies_no').addEventListener('change', function() {
+      document.getElementById('allergyDetails').style.display = 'none';
+    });
+
+    // JavaScript for Form Validation
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent form from submitting
+
+      // Get form fields
+      const userID = document.getElementById('user_id').value;
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const contactNo = document.getElementById('contact_no').value;
+      const email = document.getElementById('email').value;
+      const address = document.getElementById('address').value;
+      const emergencyContact = document.getElementById('emergency_contact').value;
+      const relation = document.getElementById('relation').value;
+
+      // Validate that all required fields are filled
+      if (!userID || !name || !age || !gender || !contactNo || !email || !address || !emergencyContact || !relation) {
+        document.getElementById('alertBox').style.display = 'block';
+        alert("Please fill in all required fields before taking an appointment.");
+        return false; // Prevent form submission
+      }
+
+      // If everything is filled, proceed (optional: submit the form)
+      alert("Profile saved successfully!");
+      // You can uncomment the following line to submit the form if necessary
+      // e.target.submit();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors' Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #32CD32;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    .doctor-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-top: 30px;
+      padding: 20px;
+    }
+
+    .doctor-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 280px;
+      margin: 15px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .doctor-card img {
+      width: 100%;
+      border-radius: 50%;
+      max-width: 150px;
+      margin-bottom: 15px;
+    }
+
+    .doctor-card h3 {
+      color: #32CD32;
+      font-size: 24px;
+      margin: 10px 0;
+    }
+
+    .doctor-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .doctor-card .rating {
+      margin-top: 5px;
+      font-size: 16px;
+      color: #FFD700;
+    }
+
+    .doctor-card .rating i {
+      margin-right: 5px;
+    }
+
+    .doctor-card .qualification {
+      font-style: italic;
+      color: #888;
+      font-size: 12px;
+      margin-top: 15px;
+    }
+
+    .doctor-card .timing {
+      font-weight: bold;
+      color: #1e90ff;
+      margin-top: 10px;
+    }
+
+    .doctor-card .specialization {
+      color: #32CD32;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #32CD32;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Our Expert Doctors</h1>
+    <p>Your health, our priority</p>
+  </header>
+
+  <div class="doctor-container">
+    <!-- Doctor 1 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d1.jpg" alt="Doctor 1">
+      <h3>Dr. John Doe</h3>
+      <p class="specialization">Cardiologist</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐⭐</i> 4.9/5
+      </div>
+      <div class="timing">
+        Mon-Fri: 9 AM - 5 PM
+      </div>
+      <p class="qualification">MD in Cardiology, Harvard University</p>
+    </div>
+
+    <!-- Doctor 2 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d2.jpg" alt="Doctor 2">
+      <h3>Dr. Jane Smith</h3>
+      <p class="specialization">Neurologist</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐⭐</i> 4.8/5
+      </div>
+      <div class="timing">
+        Mon-Fri: 10 AM - 6 PM
+      </div>
+      <p class="qualification">PhD in Neurology, Stanford University</p>
+    </div>
+
+    <!-- Doctor 3 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d3.jpg" alt="Doctor 3">
+      <h3>Dr. Emily Williams</h3>
+      <p class="specialization">Orthopedic Surgeon</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐⭐</i> 4.7/5
+      </div>
+      <div class="timing">
+        Tue-Sat: 8 AM - 4 PM
+      </div>
+      <p class="qualification">MS in Orthopedics, Mayo Clinic</p>
+    </div>
+
+    <!-- Doctor 4 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d4.jpg" alt="Doctor 4">
+      <h3>Dr. Michael Brown</h3>
+      <p class="specialization">Pediatrician</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐⭐</i> 4.6/5
+      </div>
+      <div class="timing">
+        Mon-Sat: 9 AM - 3 PM
+      </div>
+      <p class="qualification">MD in Pediatrics, University of Chicago</p>
+    </div>
+
+    <!-- Doctor 5 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d5.jpg" alt="Doctor 5">
+      <h3>Dr. Sarah Lee</h3>
+      <p class="specialization">Dentist</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐⭐</i> 4.5/5
+      </div>
+      <div class="timing">
+        Mon-Fri: 8 AM - 5 PM
+      </div>
+      <p class="qualification">DDS in Dentistry, UCLA</p>
+    </div>
+
+    <!-- Doctor 6 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d6.jpg" alt="Doctor 6">
+      <h3>Dr. Richard Miller</h3>
+      <p class="specialization">Dermatologist</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐</i> 4.4/5
+      </div>
+      <div class="timing">
+        Mon-Fri: 10 AM - 6 PM
+      </div>
+      <p class="qualification">MD in Dermatology, University of Miami</p>
+    </div>
+
+    <!-- Doctor 7 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d7.jpg" alt="Doctor 7">
+      <h3>Dr. Linda Harris</h3>
+      <p class="specialization">Gynecologist</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐</i> 4.3/5
+      </div>
+      <div class="timing">
+        Mon-Sat: 9 AM - 5 PM
+      </div>
+      <p class="qualification">MD in Obstetrics & Gynecology, Johns Hopkins</p>
+    </div>
+
+    <!-- Doctor 8 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d8.jpg" alt="Doctor 8">
+      <h3>Dr. David Clark</h3>
+      <p class="specialization">Psychiatrist</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐⭐</i> 4.9/5
+      </div>
+      <div class="timing">
+        Mon-Fri: 9 AM - 7 PM
+      </div>
+      <p class="qualification">MD in Psychiatry, Yale University</p>
+    </div>
+
+    <!-- Doctor 9 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d9.jpg" alt="Doctor 9">
+      <h3>Dr. Olive White</h3>
+      <p class="specialization">Genral Physician</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐</i> 4.2/5
+      </div>
+      <div class="timing">
+        Mon-Fri: 8 AM - 4 PM
+      </div>
+      <p class="qualification">MD in Physician, Cleveland Clinic</p>
+    </div>
+
+    <!-- Doctor 10 -->
+    <div class="doctor-card">
+      <img src="C:\Users\NITHYA\OneDrive\Documents\MDS full Stack Development\myapp\home\d10.jpg" alt="Doctor 10">
+      <h3>Dr. William Green</h3>
+      <p class="specialization">Surgeon</p>
+      <div class="rating">
+        <i>⭐⭐⭐⭐⭐</i> 4.8/5
+      </div>
+      <div class="timing">
+        Mon-Sun: 7 AM - 3 PM
+      </div>
+      <p class="qualification">Fellow of American College of Surgeons</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2024 All Rights Reserved | HealthCare Clinic</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment | Medical Care Emergency</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #a8d5ba;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .container {
+      width: 80%;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .container h2 {
+      color: #5b7d6c;
+      font-size: 28px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 30px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 20px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #d0e6d6;
+      color: #5b7d6c;
+      font-size: 18px;
+    }
+
+    td {
+      background-color: #f9f9f9;
+    }
+
+    td input, td select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    td input[type="radio"] {
+      width: auto;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      background-color: #5b7d6c;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .button:hover {
+      background-color: #4c6e57;
+    }
+
+    .doctor-list {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      background-color: #f9f9f9;
+    }
+
+    footer {
+      background-color: #a8d5ba;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Book an Appointment</h1>
+  </header>
+
+  <!-- Appointment Booking Form Section -->
+  <div class="container">
+    <h2>Fill in Your Details</h2>
+
+    <form action="#" method="post">
+      <table>
+        <tr>
+          <th colspan="2">Personal Information</th>
+        </tr>
+        <tr>
+          <td><label for="user_id">User ID:</label></td>
+          <td><input type="text" id="user_id" name="user_id" required></td>
+        </tr>
+        <tr>
+          <td><label for="gender">Gender:</label></td>
+          <td>
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="age">Age:</label></td>
+          <td><input type="number" id="age" name="age" min="0" required></td>
+        </tr>
+
+        <tr>
+          <th colspan="2">Select Doctor</th>
+        </tr>
+        <tr>
+          <td><label for="doctor">Doctor:</label></td>
+          <td>
+            <select id="doctor" name="doctor" class="doctor-list" required>
+              <option value="Dr. John Doe">Dr. John Doe - Cardiologist</option>
+              <option value="Dr. Jane Smith">Dr. Jane Smith - Neurologist</option>
+              <option value="Dr. Mike Lee">Dr. Mike Lee - Orthopedic</option>
+              <option value="Dr. Sarah Kim">Dr. Sarah Kim - Dermatologist</option>
+              <option value="Dr. Alex Brown">Dr. Alex Brown - General Physician</option>
+              <option value="Dr. Emma Davis">Dr. Emma Davis - Pediatrician</option>
+              <option value="Dr. Liam Wilson">Dr. Liam Wilson - Endocrinologist</option>
+              <option value="Dr. Olivia Jones">Dr. Olivia Jones - Psychologist</option>
+              <option value="Dr. Robert Taylor">Dr. Robert Taylor - Urologist</option>
+              <option value="Dr. Sophia Miller">Dr. Sophia Miller - Gynecologist</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <th colspan="2">Appointment Details</th>
+        </tr>
+        <tr>
+          <td><label for="appointment_date">Date of Appointment:</label></td>
+          <td><input type="date" id="appointment_date" name="appointment_date" required></td>
+        </tr>
+        <tr>
+          <td><label for="appointment_time">Time of Appointment:</label></td>
+          <td>
+            <select id="appointment_time" name="appointment_time" required>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="04:00 PM">04:00 PM</option>
+              <option value="05:00 PM">05:00 PM</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Submit Button -->
+      <button type="submit" class="button">Book Appointment</button>
+    </form>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>© 2024 Medical Care Emergency | <a href="privacy-policy.html" style="color: white;">Privacy Policy</a> | <a href="terms-conditions.html" style="color: white;">Terms & Conditions</a></p>
+  </footer>
+
+</body>
+</html>
